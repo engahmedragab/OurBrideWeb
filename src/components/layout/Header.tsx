@@ -160,16 +160,16 @@ export const Header = ({ className }: HeaderProps) => {
         path: '/events',
         icon: Calendar,
       },
-      // {
-      //     label: t('links.services'),
-      //   path: '/services',
-      //   icon: FileHeart,
-      //   hasDropdown: true,
-      //   dropdownItems: [
-      //       { label: t('links.allServices'), path: '/services' },
-      //       { label: t('links.category'), path: '/services/category' },
-      //   ],
-      // },
+      {
+        label: t('links.services'),
+        path: '/services',
+        icon: FileHeart,
+        hasDropdown: true,
+        dropdownItems: [
+          { label: t('links.allServices'), path: '/services' },
+          { label: t('links.category'), path: '/services/category' },
+        ],
+      },
       // {
       //     label: t('links.providers'),
       //   path: '/providers',

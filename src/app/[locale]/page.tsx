@@ -144,7 +144,6 @@ export default function Home() {
   const locale = useI18nLocale()
   // Translations
   const t = useTranslations('home')
-  const tsideBar= useTranslations('userSidebar') 
   const tMember = useTranslations('home.sections.memberTestimonials')
   const isRTL = useIsRTL()
 
@@ -618,16 +617,10 @@ export default function Home() {
 
               {/* Services Card */}
               <div className={cn(
-                "relative w-48 md:w-56 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 opacity-70",
+                "relative w-48 md:w-56 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100",
                 isRTL ? "lg:mr-auto lg:ml-0" : "lg:ml-auto lg:mr-0"
               )}>
                 <div className="relative h-48 sm:h-40 md:h-48 lg:h-auto lg:aspect-[5/2] overflow-hidden">
-                      <div className="absolute top-2 inset-x-2 z-10 flex items-center justify-between">
-                  
-                    <span className="rounded-full border border-brand-500/70 bg-white/90 px-2.5 py-1 text-10 font-semibold tracking-wider text-brand-600 shadow-[0_0_12px_rgba(241,72,54,0.35)] animate-pulse">
-                      {tsideBar('comingSoon')}
-                    </span>
-                  </div>
                   <Image
                     src={
                       typeof heroCardBrideImage === 'string'
@@ -645,11 +638,10 @@ export default function Home() {
                   <Button
                     variant="outlineBrand"
                     size="sm"
-                    disabled
-                    aria-disabled="true"
-                    className="w-full rtl:!text-[8px] rtl:md:!text-12  !text-10 md:!text-12 lg:!text-13 text-brand-500 font-semibold rounded-full cursor-not-allowed opacity-70"
+                    className="w-full rtl:!text-[8px] rtl:md:!text-12  !text-10 md:!text-12 lg:!text-13 text-brand-500 font-semibold rounded-full"
+                    asChild
                   >
-                    {t('hero.exploreServices')}
+                    <Link href="/services">{t('hero.exploreServices')}</Link>
                   </Button>
                 </div>
               </div></div>
